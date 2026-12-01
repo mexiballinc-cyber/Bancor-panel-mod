@@ -1,2 +1,2 @@
-# Dash-list-tester
-lumera is broken 
+# Bancor panel mod
+borrame la cuenta
