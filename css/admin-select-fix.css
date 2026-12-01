@@ -1,0 +1,23 @@
+/* Keep native dropdowns readable and ensure text contrast in dark mode. */
+:root { --text-primary:#172235; --text-secondary:#3c4b60; --text-muted:#596a80; --glass-bg:rgba(247,249,252,.94); --border-subtle:rgba(23,34,53,.18); }
+[data-theme="dark"] {
+  --text-primary:#f8fafc;
+  --text-secondary:#e2e8f0;
+  --text-muted:#c0cada;
+  --glass-bg:rgba(19,27,41,.96);
+  --glass-border:rgba(255,255,255,.16);
+  --border-subtle:rgba(255,255,255,.2);
+  --input-bg:#101827;
+  --accent:#12bde3;
+  --accent-hover:#59d7f2;
+  --success:#34d399;
+  --danger:#fb7185;
+}
+select.input-field { color:var(--text-primary) !important; background-color:var(--input-bg) !important; }
+select.input-field option { color:#172235; background:#f5f7fa; }
+[data-theme="dark"] select.input-field option { color:#f8fafc; background:#101827; }
+[data-theme="dark"] .item-meta,
+[data-theme="dark"] .admin-manager-note,
+[data-theme="dark"] .admin-history-detail { color:#c0cada !important; }
+[data-theme="dark"] .admin-manager-empty { color:#c0cada !important; }
+[data-theme="dark"] .admin-manager-row { border-color:rgba(255,255,255,.2) !important; }
