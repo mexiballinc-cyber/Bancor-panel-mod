@@ -5,322 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bancor Admin • Panel de Control</title>
   <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/admin-enhancements.css" />
   <style>
-    .app-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 18px 80px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 22px;
-      margin-bottom: 20px;
-    }
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      padding: 8px;
-      margin-bottom: 22px;
-      overflow-x: auto;
-    }
-    .tab-btn {
-      padding: 10px 18px;
-      border-radius: 14px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 22px;
-    }
-    .section-card {
-      padding: 24px;
-    }
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      gap: 12px;
-    }
-    .list-item:last-child { border-bottom: none; }
-    .item-title { font-weight: 600; font-size: 0.94rem; }
-    .item-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
-    .pill {
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: rgba(0, 150, 199, 0.14);
-      color: var(--accent);
-    }
-    .pill-warn {
-      background: rgba(239, 68, 68, 0.14);
-      color: var(--danger);
-    }
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      padding: 14px 20px;
-      border-radius: 14px;
-      background: var(--text-primary);
-      color: var(--bg-main);
-      font-weight: 600;
-      font-size: 0.9rem;
-      z-index: 999;
-    }
+    .app-container { max-width:1200px; margin:0 auto; padding:24px 18px 80px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:14px 22px; margin-bottom:20px; }
+    .nav-tabs { display:flex; gap:8px; padding:8px; margin-bottom:22px; overflow-x:auto; }
+    .tab-btn { padding:10px 18px; border-radius:14px; border:0; background:transparent; color:var(--text-secondary); font-weight:600; font-size:.9rem; cursor:pointer; white-space:nowrap; }
+    .tab-btn.active { background:var(--accent); color:#fff; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:22px; }
+    .section-card { padding:24px; }
+    .section-title { font-size:1.05rem; font-weight:700; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .list-item { display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid var(--border-subtle); gap:12px; }
+    .list-item:last-child { border-bottom:none; }
+    .item-title { font-weight:600; font-size:.94rem; }
+    .item-meta { font-size:.82rem; color:var(--text-muted); margin-top:3px; line-height:1.5; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:8px; font-size:.76rem; font-weight:700; background:rgba(0,125,165,.13); color:var(--accent-hover); }
+    .pill-warn { background:rgba(201,54,54,.14); color:var(--danger); }
+    .toast { position:fixed; bottom:24px; right:24px; padding:14px 20px; border-radius:14px; background:var(--text-primary); color:var(--bg-main); font-weight:600; font-size:.9rem; z-index:999; }
   </style>
 </head>
 <body>
   <div class="app-container">
     <header class="glass-panel topbar">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <img src="https://i.imgur.com/zzxFwbd.png" alt="Bancor" style="height: 30px;" />
-        <span class="pill" id="admin-badge">ADMIN</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <button id="theme-btn" class="btn btn-ghost" style="padding: 8px 12px;">🌙</button>
-        <button id="btn-admin-logout" class="btn btn-danger" style="padding: 8px 14px; font-size: 0.85rem;">Cerrar Sesión</button>
-      </div>
+      <div style="display:flex;align-items:center;gap:12px"><img src="https://i.imgur.com/zzxFwbd.png" alt="Bancor" style="height:30px"/><span class="pill" id="admin-badge">ADMIN</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><button id="theme-btn" class="btn btn-ghost" style="padding:8px 12px">🌙</button><button id="btn-admin-logout" class="btn btn-danger" style="padding:8px 14px;font-size:.85rem">Cerrar Sesión</button></div>
     </header>
-
-    <nav class="glass-panel nav-tabs">
-      <button class="tab-btn active" data-tab="tab-companies">Empresas y Bolsa</button>
-      <button class="tab-btn" data-tab="tab-news">Noticias y Proyectos</button>
-      <button class="tab-btn" data-tab="tab-roles">Roles y Mods</button>
-      <button class="tab-btn" data-tab="tab-audit">Movimientos de Empresas</button>
-      <button class="tab-btn" data-tab="tab-users">Usuarios y Tienda</button>
+    <nav class="glass-panel nav-tabs" aria-label="Secciones">
+      <button class="tab-btn active" data-tab="tab-companies">Empresas y Bolsa</button><button class="tab-btn" data-tab="tab-news">Noticias y Proyectos</button><button class="tab-btn" data-tab="tab-roles">Roles y Mods</button><button class="tab-btn" data-tab="tab-audit">Movimientos de Empresas</button><button class="tab-btn" data-tab="tab-users">Usuarios y Tienda</button>
     </nav>
-
-    <!-- 1. EMPRESAS Y BOLSA -->
-    <section id="tab-companies" class="tab-content">
-      <div class="grid-2">
-        <div class="glass-panel section-card">
-          <div class="section-title">Registrar Nueva Empresa en Bolsa</div>
-          <form id="form-create-company">
-            <div class="input-group">
-              <label>Nombre de la Empresa</label>
-              <input type="text" id="comp-name" class="input-field" placeholder="Ej. Dimax Motors" required />
-            </div>
-            <div class="input-group">
-              <label>Jerarquía / Rango (Asigna préstamo automático)</label>
-              <select id="comp-rank" class="input-field">
-                <option value="Negocio">Negocio (Préstamo inicial: 50,000 DL)</option>
-                <option value="Subsidiaria">Subsidiaria (Dependiente de Matriz)</option>
-                <option value="Empresa">Empresa (Préstamo expansión: 250,000 DL)</option>
-                <option value="Corporación">Corporación (Cotiza libre en bolsa)</option>
-                <option value="Matriz">Empresa Matriz (Capital: 2,500,000,000 DL)</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label>Valor Inicial de Acción (DL)</label>
-              <input type="number" id="comp-price" class="input-field" value="100" min="1" step="0.01" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Empresa y Categoría de Roles</button>
-          </form>
-        </div>
-
-        <div class="glass-panel section-card">
-          <div class="section-title">
-            <span>Empresas Activas</span>
-            <button id="btn-check-inactivity" class="btn btn-danger" style="padding: 6px 12px; font-size: 0.8rem;">
-              Aplicar Castigo 7 Días Inactivas
-            </button>
-          </div>
-          <div id="admin-companies-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. NOTICIAS Y PROYECTOS -->
-    <section id="tab-news" class="tab-content hidden">
-      <div class="grid-2">
-        <div class="glass-panel section-card">
-          <div class="section-title">Publicar Noticia (Impacta Acción y Valor)</div>
-          <form id="form-publish-news">
-            <div class="input-group">
-              <label>Empresa</label>
-              <select id="news-company" class="input-field" required></select>
-            </div>
-            <div class="input-group">
-              <label>Titular de la Noticia</label>
-              <input type="text" id="news-headline" class="input-field" placeholder="Ej. Lanzamiento oficial de v2.0" required />
-            </div>
-            <div class="input-group">
-              <label>Dirección del Mercado</label>
-              <select id="news-direction" class="input-field">
-                <option value="up">Positiva (Sube el valor de la acción)</option>
-                <option value="down">Negativa / Crisis (Baja el valor de la acción)</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label>Nivel de Importancia (1 al 10)</label>
-              <input type="number" id="news-importance" class="input-field" min="1" max="10" value="5" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Publicar y Recalcular Bolsa</button>
-          </form>
-        </div>
-
-        <div class="glass-panel section-card">
-          <div class="section-title">Proyectos y Updates (Actividad)</div>
-          <form id="form-create-project" style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle);">
-            <div class="input-group">
-              <label>Empresa Dueña del Proyecto</label>
-              <select id="proj-company" class="input-field" required></select>
-            </div>
-            <div class="input-group">
-              <label>Nombre del Nuevo Proyecto</label>
-              <input type="text" id="proj-title" class="input-field" placeholder="Ej. Sistema Bancor Web" required />
-            </div>
-            <button type="submit" class="btn btn-ghost" style="width: 100%;">+ Crear Proyecto</button>
-          </form>
-
-          <form id="form-project-update">
-            <div class="section-title" style="font-size: 0.95rem;">Publicar Update en Proyecto</div>
-            <div class="input-group">
-              <label>Seleccionar Proyecto</label>
-              <select id="update-project-select" class="input-field" required></select>
-            </div>
-            <div class="input-group">
-              <label>Detalle del Avance / Update</label>
-              <input type="text" id="update-text" class="input-field" placeholder="Ej. Terminado el módulo de tarjetas" required />
-            </div>
-            <div class="input-group">
-              <label>Importancia del Update (1 al 10)</label>
-              <input type="number" id="update-importance" class="input-field" min="1" max="10" value="6" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Subir Update (+Rendimiento)</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ROLES DE EMPRESA Y MODS DE BANCOR -->
-    <section id="tab-roles" class="tab-content hidden">
-      <div class="grid-2">
-        <div class="glass-panel section-card">
-          <div class="section-title">Asignar Rol en Empresa</div>
-          <p class="item-meta" style="margin-bottom: 14px;">
-            Importancia <strong>9 o 10</strong> (Dueño / CEO / Codirector) activa la pestaña <strong>Préstamo y Tesorería</strong>.
-          </p>
-          <form id="form-assign-company-role">
-            <div class="input-group">
-              <label>Categoría (Empresa)</label>
-              <select id="role-company-select" class="input-field" required></select>
-            </div>
-            <div class="input-group">
-              <label>Usuario Registrado</label>
-              <select id="role-user-select" class="input-field" required></select>
-            </div>
-            <div class="input-group">
-              <label>Nombre del Puesto</label>
-              <input type="text" id="role-title" class="input-field" placeholder="Ej. Director Ejecutivo, Codirector, Trabajador" required />
-            </div>
-            <div class="input-group">
-              <label>Nivel de Importancia (1 al 10)</label>
-              <input type="number" id="role-importance" class="input-field" min="1" max="10" value="10" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Asignar Puesto</button>
-          </form>
-        </div>
-
-        <div class="glass-panel section-card" id="owner-mods-box">
-          <div class="section-title">Moderadores de Bancor (Acceso a este Panel)</div>
-          <form id="form-add-mod" style="margin-bottom: 18px;">
-            <div class="input-group">
-              <label>Discord ID del Nuevo Moderador</label>
-              <input type="text" id="mod-discord-id" class="input-field" placeholder="Ej. 891234567890123456" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Autorizar Moderador</button>
-          </form>
-          <div id="mods-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. AUDITORÍA DE MOVIMIENTOS DE EMPRESAS -->
-    <section id="tab-audit" class="tab-content hidden">
-      <div class="glass-panel section-card">
-        <div class="section-title" style="flex-wrap: wrap;">
-          <span>Auditoría de Tesorería Empresarial</span>
-          <select id="audit-company-filter" class="input-field" style="max-width: 280px;">
-            <option value="ALL">Todas las Empresas</option>
-          </select>
-        </div>
-        <div id="audit-logs-list"></div>
-      </div>
-    </section>
-
-    <!-- 5. USUARIOS Y TIENDA -->
-    <section id="tab-users" class="tab-content hidden">
-      <div class="grid-2">
-        <div class="glass-panel section-card">
-          <div class="section-title">Ajustar Saldo de Usuario / Inyectar Dialors</div>
-          <form id="form-adjust-balance">
-            <div class="input-group">
-              <label>Usuario</label>
-              <select id="bal-user-select" class="input-field" required></select>
-            </div>
-            <div class="input-group">
-              <label>Cantidad en Dialors (usa negativo para restar)</label>
-              <input type="number" id="bal-amount" class="input-field" placeholder="1000" required />
-            </div>
-            <div class="input-group">
-              <label>Motivo</label>
-              <input type="text" id="bal-reason" class="input-field" placeholder="Bono inicial / Premio" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Aplicar Saldo</button>
-          </form>
-          <div id="all-users-list" style="margin-top: 20px;"></div>
-        </div>
-
-        <div class="glass-panel section-card">
-          <div class="section-title">Tienda Oficial (Productos)</div>
-          <form id="form-add-store-item" style="margin-bottom: 18px;">
-            <div class="input-group">
-              <label>Nombre del Producto / Beneficio</label>
-              <input type="text" id="store-item-name" class="input-field" placeholder="Ej. Rol VIP en Discord" required />
-            </div>
-            <div class="input-group">
-              <label>Precio (DL)</label>
-              <input type="number" id="store-item-price" class="input-field" min="1" required />
-            </div>
-            <div class="input-group">
-              <label>Descripción</label>
-              <input type="text" id="store-item-desc" class="input-field" placeholder="Beneficio exclusivo..." />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Publicar en Tienda</button>
-          </form>
-          <div id="admin-store-list"></div>
-        </div>
-      </div>
-    </section>
+    <section id="tab-companies" class="tab-content"><div class="grid-2">
+      <div class="glass-panel section-card"><div class="section-title">Registrar Nueva Empresa en Bolsa</div><form id="form-create-company"><div class="input-group"><label for="comp-name">Nombre de la Empresa</label><input type="text" id="comp-name" class="input-field" placeholder="Ej. Dimax Motors" required/></div><div class="input-group"><label for="comp-rank">Jerarquía / Rango</label><select id="comp-rank" class="input-field"><option value="Negocio">Negocio (Préstamo máximo: 50,000 DL)</option><option value="Subsidiaria">Subsidiaria (Préstamo máximo: 125,000 DL)</option><option value="Empresa">Empresa (Préstamo máximo: 250,000 DL)</option><option value="Corporación">Corporación (Préstamo máximo: 1,000,000 DL)</option><option value="Matriz">Empresa Matriz</option></select></div><div class="input-group"><label for="comp-price">Valor Inicial de Acción (DL)</label><input type="number" id="comp-price" class="input-field" value="100" min="1" step="0.01" required/></div><button type="submit" class="btn btn-primary" style="width:100%">Crear Empresa y Categoría de Roles</button></form></div>
+      <div class="glass-panel section-card"><div class="section-title"><span>Empresas Activas</span><button id="btn-check-inactivity" class="btn btn-danger" style="padding:6px 12px;font-size:.8rem">Aplicar Castigo 7 Días Inactivas</button></div><div id="admin-companies-list"></div></div>
+    </div></section>
+    <section id="tab-news" class="tab-content hidden"><div class="grid-2">
+      <div class="glass-panel section-card"><div class="section-title">Publicar Noticia (Impacta Acción y Valor)</div><form id="form-publish-news"><div class="input-group"><label for="news-company">Empresa</label><select id="news-company" class="input-field" required></select></div><div class="input-group"><label for="news-headline">Titular de la Noticia</label><input type="text" id="news-headline" class="input-field" placeholder="Ej. Lanzamiento oficial de v2.0" required/></div><div class="input-group"><label for="news-direction">Dirección del Mercado</label><select id="news-direction" class="input-field"><option value="up">Positiva (Sube el valor)</option><option value="down">Negativa / Crisis (Baja el valor)</option></select></div><div class="input-group"><label for="news-importance">Nivel de Importancia (1 al 10)</label><input type="number" id="news-importance" class="input-field" min="1" max="10" value="5" required/></div><button type="submit" class="btn btn-primary" style="width:100%">Publicar y Recalcular Bolsa</button></form></div>
+      <div class="glass-panel section-card"><div class="section-title">Proyectos y Updates (Actividad)</div><form id="form-create-project" style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border-subtle)"><div class="input-group"><label for="proj-company">Empresa Dueña del Proyecto</label><select id="proj-company" class="input-field" required></select></div><div class="input-group"><label for="proj-title">Nombre del Nuevo Proyecto</label><input type="text" id="proj-title" class="input-field" placeholder="Ej. Sistema Bancor Web" required/></div><button type="submit" class="btn btn-ghost" style="width:100%">+ Crear Proyecto</button></form><form id="form-project-update"><div class="section-title" style="font-size:.95rem">Publicar Update en Proyecto</div><div class="input-group"><label for="update-project-select">Seleccionar Proyecto</label><select id="update-project-select" class="input-field" required></select></div><div class="input-group"><label for="update-text">Detalle del Avance / Update</label><input type="text" id="update-text" class="input-field" placeholder="Ej. Terminado el módulo de tarjetas" required/></div><div class="input-group"><label for="update-importance">Importancia del Update (1 al 10)</label><input type="number" id="update-importance" class="input-field" min="1" max="10" value="6" required/></div><button type="submit" class="btn btn-primary" style="width:100%">Subir Update (+Rendimiento)</button></form></div>
+    </div></section>
+    <section id="tab-roles" class="tab-content hidden"><div class="grid-2">
+      <div class="glass-panel section-card"><div class="section-title">Asignar Rol en Empresa</div><p class="item-meta" style="margin-bottom:14px">Importancia <strong>9 o 10</strong> (Dueño / CEO / Codirector) activa Préstamo y Tesorería.</p><form id="form-assign-company-role"><div class="input-group"><label for="role-company-select">Categoría (Empresa)</label><select id="role-company-select" class="input-field" required></select></div><div class="input-group"><label for="role-user-select">Usuario Registrado</label><select id="role-user-select" class="input-field" required></select></div><div class="input-group"><label for="role-title">Nombre del Puesto</label><input type="text" id="role-title" class="input-field" placeholder="Ej. Director Ejecutivo" required/></div><div class="input-group"><label for="role-importance">Nivel de Importancia (1 al 10)</label><input type="number" id="role-importance" class="input-field" min="1" max="10" value="10" required/></div><button type="submit" class="btn btn-primary" style="width:100%">Asignar Puesto</button></form></div>
+      <div class="glass-panel section-card" id="owner-mods-box"><div class="section-title">Moderadores de Bancor (Acceso a este Panel)</div><form id="form-add-mod" style="margin-bottom:18px"><div class="input-group"><label for="mod-discord-id">Discord ID del Nuevo Moderador</label><input type="text" id="mod-discord-id" class="input-field" placeholder="Ej. 891234567890123456" required/></div><button type="submit" class="btn btn-primary" style="width:100%">Autorizar Moderador</button></form><div id="mods-list"></div></div>
+    </div></section>
+    <section id="tab-audit" class="tab-content hidden"><div class="glass-panel section-card"><div class="section-title" style="flex-wrap:wrap"><span>Auditoría de Tesorería Empresarial</span><select id="audit-company-filter" class="input-field" style="max-width:280px"><option value="ALL">Todas las Empresas</option></select></div><div id="audit-logs-list"></div></div></section>
+    <section id="tab-users" class="tab-content hidden"><div class="grid-2">
+      <div class="glass-panel section-card"><div class="section-title">Ajustar Saldo de Usuario / Inyectar Dialors</div><form id="form-adjust-balance"><div class="input-group"><label for="bal-user-select">Usuario</label><select id="bal-user-select" class="input-field" required></select></div><div class="input-group"><label for="bal-amount">Cantidad en Dialors (negativo para restar)</label><input type="number" id="bal-amount" class="input-field" placeholder="1000" required/></div><div class="input-group"><label for="bal-reason">Motivo</label><input type="text" id="bal-reason" class="input-field" placeholder="Bono inicial / Premio" required/></div><button type="submit" class="btn btn-primary" style="width:100%">Aplicar Saldo</button></form><div id="all-users-list" style="margin-top:20px"></div></div>
+      <div class="glass-panel section-card"><div class="section-title">Tienda Oficial (Productos)</div><form id="form-add-store-item" style="margin-bottom:18px"><div class="input-group"><label for="store-item-name">Nombre del Producto / Beneficio</label><input type="text" id="store-item-name" class="input-field" placeholder="Ej. Rol VIP en Discord" required/></div><div class="input-group"><label for="store-item-price">Precio (DL)</label><input type="number" id="store-item-price" class="input-field" min="1" required/></div><div class="input-group"><label for="store-item-desc">Descripción</label><input type="text" id="store-item-desc" class="input-field" placeholder="Beneficio exclusivo..."/></div><button type="submit" class="btn btn-primary" style="width:100%">Publicar en Tienda</button></form><div id="admin-store-list"></div></div>
+    </div></section>
   </div>
-
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/admin-enhancements.js"></script>
 </body>
 </html>

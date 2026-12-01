@@ -1,0 +1,72 @@
+/* Admin theme and responsive enhancements */
+:root {
+  color-scheme: light;
+  --bg-main: #e8edf3;
+  --bg-gradient: radial-gradient(circle at 12% 18%, rgba(0, 150, 199, .10), transparent 40%), radial-gradient(circle at 88% 82%, rgba(59, 130, 246, .08), transparent 42%);
+  --glass-bg: rgba(247, 249, 252, .9);
+  --glass-border: rgba(255, 255, 255, .76);
+  --glass-shadow: 0 12px 32px rgba(15, 23, 42, .09);
+  --text-primary: #172235;
+  --text-secondary: #3c4b60;
+  --text-muted: #596a80;
+  --accent: #087da5;
+  --accent-hover: #066487;
+  --success: #087a57;
+  --danger: #c93636;
+  --input-bg: #f5f7fa;
+  --border-subtle: rgba(23, 34, 53, .16);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #0b0f17;
+  --glass-bg: rgba(22, 29, 43, .84);
+  --glass-border: rgba(255, 255, 255, .12);
+  --text-secondary: #d0d9e6;
+  --text-muted: #a4b1c3;
+  --input-bg: rgba(15, 23, 42, .9);
+  --border-subtle: rgba(255, 255, 255, .14);
+}
+
+/* The admin panel is comfortable on narrow screens and touch devices. */
+.app-container { width: min(100% - 24px, 1200px); padding: 16px 0 40px !important; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+.section-card { min-width: 0; padding: 20px !important; }
+.nav-tabs { gap: 6px !important; padding: 7px !important; margin-bottom: 16px !important; }
+.tab-btn { padding: 10px 13px !important; }
+.list-item { flex-wrap: wrap; align-items: flex-start !important; }
+.list-item > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.admin-manager { margin-top: 16px; }
+.admin-manager-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 300px); gap: 12px; align-items: end; margin-bottom: 14px; }
+.admin-manager-list { display: grid; gap: 8px; }
+.admin-manager-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border-subtle); }
+.admin-manager-row:last-child { border-bottom: 0; }
+.admin-manager-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.admin-manager-actions .btn { padding: 7px 10px; font-size: .82rem; }
+.admin-manager-note { color: var(--text-secondary); font-size: .86rem; line-height: 1.55; margin: 0 0 12px; }
+.admin-manager-empty { color: var(--text-muted); padding: 14px 0; }
+.admin-loan-form { display: grid; grid-template-columns: minmax(110px, 1fr) auto; gap: 8px; margin-top: 12px; }
+.admin-history-detail { color: var(--text-secondary); font-size: .86rem; line-height: 1.5; margin-top: 5px; }
+@media (max-width: 760px) {
+  .app-container { width: min(100% - 20px, 620px); padding-top: 10px !important; }
+  .topbar { padding: 11px 13px !important; gap: 8px; }
+  .topbar img { max-width: 90px; object-fit: contain; }
+  .nav-tabs { margin-left: -1px; margin-right: -1px; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .section-card { padding: 16px !important; }
+  .section-title { align-items: flex-start !important; flex-wrap: wrap; }
+  .admin-manager-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .admin-manager-row { flex-direction: column; }
+  .admin-manager-actions { width: 100%; }
+  .admin-manager-actions .btn { flex: 1 1 auto; min-height: 40px; }
+  .admin-loan-form { grid-template-columns: minmax(0, 1fr); }
+  #btn-check-inactivity { width: 100%; }
+  .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+@media (max-width: 420px) {
+  .app-container { width: calc(100% - 16px); }
+  .section-card { padding: 13px !important; }
+  .topbar { flex-wrap: wrap; }
+  .topbar > div { gap: 7px !important; }
+  .btn { min-height: 40px; padding: 9px 11px; }
+  .admin-manager-row .pill { display: inline-block; margin-top: 4px; }
+}
