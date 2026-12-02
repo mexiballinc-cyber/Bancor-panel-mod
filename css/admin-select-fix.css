@@ -1,23 +1,37 @@
-/* Keep native dropdowns readable and ensure text contrast in dark mode. */
-:root { --text-primary:#172235; --text-secondary:#3c4b60; --text-muted:#596a80; --glass-bg:rgba(247,249,252,.94); --border-subtle:rgba(23,34,53,.18); }
-[data-theme="dark"] {
-  --text-primary:#f8fafc;
-  --text-secondary:#e2e8f0;
-  --text-muted:#c0cada;
-  --glass-bg:rgba(19,27,41,.96);
-  --glass-border:rgba(255,255,255,.16);
-  --border-subtle:rgba(255,255,255,.2);
-  --input-bg:#101827;
-  --accent:#12bde3;
-  --accent-hover:#59d7f2;
-  --success:#34d399;
-  --danger:#fb7185;
+/* Fix select visibility and improve contrast for all controls in both themes. */
+:root {
+  color-scheme: light;
+  --text-primary: #172235;
+  --text-secondary: #3c4b60;
+  --text-muted: #596a80;
+  --glass-bg: rgba(247, 249, 252, .94);
+  --input-bg: #f5f7fa;
+  --border-subtle: rgba(23, 34, 53, .18);
 }
-select.input-field { color:var(--text-primary) !important; background-color:var(--input-bg) !important; }
-select.input-field option { color:#172235; background:#f5f7fa; }
-[data-theme="dark"] select.input-field option { color:#f8fafc; background:#101827; }
-[data-theme="dark"] .item-meta,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #090e17;
+  --glass-bg: rgba(20, 29, 44, .98);
+  --glass-border: rgba(255,255,255,.17);
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #c0cada;
+  --input-bg: #101827;
+  --border-subtle: rgba(255,255,255,.2);
+  --accent: #19c6e8;
+  --accent-hover: #62ddf4;
+  --success: #34d399;
+  --danger: #fb7185;
+}
+select.input-field { color:var(--text-primary) !important; background-color:var(--input-bg) !important; opacity:1 !important; }
+select.input-field option { color:#172235 !important; background:#f5f7fa !important; }
+[data-theme="dark"] select.input-field option { color:#f8fafc !important; background:#101827 !important; }
 [data-theme="dark"] .admin-manager-note,
-[data-theme="dark"] .admin-history-detail { color:#c0cada !important; }
+[data-theme="dark"] .admin-history-detail,
+[data-theme="dark"] .item-meta,
 [data-theme="dark"] .admin-manager-empty { color:#c0cada !important; }
 [data-theme="dark"] .admin-manager-row { border-color:rgba(255,255,255,.2) !important; }
+[data-theme="dark"] .admin-manager .section-title,
+[data-theme="dark"] .admin-manager h3,
+[data-theme="dark"] .admin-manager strong { color:#f8fafc; }
+[data-theme="dark"] .admin-manager .btn-ghost { color:#e2e8f0; border-color:rgba(255,255,255,.28); }
